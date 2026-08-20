@@ -1,0 +1,139 @@
+// Portalgun soundscript for the TF2 Portal Gun mod.
+//
+// Paths verified against actual Portal install file listing.
+// Copy the following files into game\mod_tf\sound\, preserving subfolders:
+//
+//   FROM sound\player\:
+//       portal_enter1.wav  (BLUE portal specifically)
+//       portal_enter2.wav  (ORANGE portal specifically)
+//       portal_exit1.wav   (BLUE portal specifically)
+//       portal_exit2.wav   (ORANGE portal specifically)
+//   Confirmed via a real, working Source implementation's source code --
+//   these are NOT interchangeable random variants of one sound, each
+//   number is tied to a specific portal color.
+//
+//   FROM sound\weapons\portalgun\:
+//       portalgun_shoot_blue1.wav, portalgun_shoot_red1.wav
+//       portal_open1.wav, portal_open2.wav, portal_open3.wav
+//       portal_close1.wav, portal_close2.wav
+//       portal_fizzle2.wav          (portal_fizzle1.wav does not exist)
+//       portal_invalid_surface3.wav
+//       portal_ambient_loop1.wav    (for future ambient use)
+//       portalgun_powerup1.wav      (for future deploy use)
+
+// ---- Gun fire (from weapon / player position) ------------------------
+
+"Portalgun.shoot_blue"
+{
+    "channel"       "CHAN_WEAPON"
+    "volume"        "0.9"
+    "soundlevel"    "SNDLVL_GUNFIRE"
+    "pitch"         "95, 105"
+    "wave"          "weapons/portalgun/portalgun_shoot_blue1.wav"
+}
+
+"Portalgun.shoot_orange"
+{
+    "channel"       "CHAN_WEAPON"
+    "volume"        "0.9"
+    "soundlevel"    "SNDLVL_GUNFIRE"
+    "pitch"         "95, 105"
+    "wave"          "weapons/portalgun/portalgun_shoot_red1.wav"
+}
+
+// ---- Portal opening (plays at the wall) ------------------------------
+
+"Portalgun.portal_open_blue"
+{
+    "channel"       "CHAN_AUTO"
+    "volume"        "0.9"
+    "soundlevel"    "SNDLVL_105db"
+    "pitch"         "95, 105"
+    "rndwave"
+    {
+        "wave"      "weapons/portalgun/portal_open1.wav"
+        "wave"      "weapons/portalgun/portal_open2.wav"
+    }
+}
+
+"Portalgun.portal_open_orange"
+{
+    "channel"       "CHAN_AUTO"
+    "volume"        "0.9"
+    "soundlevel"    "SNDLVL_105db"
+    "pitch"         "95, 105"
+    "rndwave"
+    {
+        "wave"      "weapons/portalgun/portal_open3.wav"
+        "wave"      "weapons/portalgun/portal_open2.wav"
+    }
+}
+
+// ---- Invalid surface / denied (plays at the wall) -------------------
+
+"Portalgun.portal_invalid"
+{
+    "channel"       "CHAN_ITEM"
+    "volume"        "0.85"
+    "soundlevel"    "SNDLVL_90db"
+    "pitch"         "95, 105"
+    "rndwave"
+    {
+        "wave"      "weapons/portalgun/portal_invalid_surface3.wav"
+        "wave"      "weapons/portalgun/portal_fizzle2.wav"
+    }
+}
+
+// ---- Teleport enter / exit (plays on the player) --------------------
+// NOTE: these files are in sound\player\, not sound\weapons\portalgun\.
+
+"Portalgun.portal_enter_blue"
+{
+    "channel"       "CHAN_STATIC"
+    "volume"        "0.5"
+    "soundlevel"    "SNDLVL_70db"
+    "pitch"         "95, 105"
+    "wave"          "player/portal_enter1.wav"
+}
+
+"Portalgun.portal_enter_orange"
+{
+    "channel"       "CHAN_STATIC"
+    "volume"        "0.5"
+    "soundlevel"    "SNDLVL_70db"
+    "pitch"         "95, 105"
+    "wave"          "player/portal_enter2.wav"
+}
+
+"Portalgun.portal_exit_blue"
+{
+    "channel"       "CHAN_STATIC"
+    "volume"        "0.4"
+    "soundlevel"    "SNDLVL_70db"
+    "pitch"         "95, 105"
+    "wave"          "player/portal_exit1.wav"
+}
+
+"Portalgun.portal_exit_orange"
+{
+    "channel"       "CHAN_STATIC"
+    "volume"        "0.4"
+    "soundlevel"    "SNDLVL_70db"
+    "pitch"         "95, 105"
+    "wave"          "player/portal_exit2.wav"
+}
+
+// ---- Portal close / replaced (plays at the old portal location) -----
+
+"Portalgun.portal_close"
+{
+    "channel"       "CHAN_BODY"
+    "volume"        "0.5"
+    "soundlevel"    "SNDLVL_80db"
+    "pitch"         "95, 105"
+    "rndwave"
+    {
+        "wave"      "weapons/portalgun/portal_close1.wav"
+        "wave"      "weapons/portalgun/portal_close2.wav"
+    }
+}

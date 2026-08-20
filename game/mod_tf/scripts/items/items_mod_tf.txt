@@ -1,0 +1,53 @@
+#base items_game.txt
+
+// Local, non-GC item schema for this mod. Loaded directly by
+// CEconItemSchema::BInitTextBuffer (see econ_item_schema.cpp) instead of the
+// live Steam-backed schema - the "#base" line above still pulls in the real
+// items_game.txt underneath it, so stock TF2 items keep working normally.
+//
+// IMPORTANT: item indices 21000+ are the modding-community-recommended safe
+// range for custom items (see the Valve wiki's "Adding a New Weapon to Your
+// TF2 Mod" tutorial). 21000 itself is used by that tutorial's own example
+// ("The Blood Letter") - starting at 21001 here so the two never collide if
+// you ever follow both. Next custom item after this one should be 21002.
+
+"items_game"
+{
+	"attributes"
+	{
+	}
+
+	"items"
+	{
+		"21001"
+		{
+			"name"					"Portalgun"
+			"mod_tf_item"			"1"
+
+			// Points straight at our own weapon entity (LINK_ENTITY_TO_CLASS
+			// in tf_weapon_portalgun.cpp) rather than prefabbing off an
+			// existing weapon like the wiki's tutorial does - CTFWeaponPortalgun
+			// is a genuinely new class, not a reskin, so it needs its own
+			// item_class instead of inheriting one from a stock weapon's item.
+			"item_class"			"tf_weapon_portalgun"
+
+			"item_name"				"#TF_PortalGun"
+			"item_description"		"#TF_PortalGunDesc"
+			"item_logname"			"Portal Gun"
+			"item_quality"			"unique"
+			"item_slot"				"primary"
+
+			// Placeholder visuals per spec - same Scattergun asset path used
+			// in scripts/weapon_portalgun.txt. Ballistics/model/sound data
+			// for the weapon itself still comes from that file via the
+			// classic LookupWeaponInfoSlot(GetClassname()) path - this entry
+			// only carries economy/loadout metadata, it doesn't replace it.
+			"model_player"			"models/weapons/w_scattergun.mdl"
+
+			"used_by_classes"
+			{
+				"scout"				"1"
+			}
+		}
+	}
+}

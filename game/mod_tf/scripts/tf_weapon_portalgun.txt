@@ -1,0 +1,88 @@
+// Portal Gun - TF2 mod weapon data script
+//
+// Key names are matched against weapon_parse.cpp / tf_weapon_parse.cpp.
+//
+// MODEL PATHS: Scattergun was migrated to TF2's newer "c_models" combined
+// view/world system in 2012 -- that routing is proprietary logic compiled
+// into TF2's own binaries, not present in this open SDK. This mod's own
+// weapon parser only understands the classic two-key v_/w_ scheme, so we
+// use Scattergun's original classic-scheme files (still shipped in a live
+// TF2 install for backward compatibility).
+//
+// CLIP SIZE: Must be a positive number (not -1). With clip_size = -1,
+// UsesClipsForAmmo1() returns false and the base ItemPostFrame then checks
+// GetAmmoCount(m_iPrimaryAmmoType). Since primary_ammo is "None" that
+// resolves to ammo index -1, GetAmmoCount(-1) returns 0, and the weapon
+// plays HandleFireOnEmpty() instead of calling PrimaryAttack(). Setting
+// clip_size to a large constant that we never decrement avoids this check
+// entirely with no other side effects.
+//
+WeaponData
+{
+	"printname"					"Portal Gun"
+	"viewmodel"					"models/weapons/v_models/v_scattergun_scout.mdl"
+	"playermodel"				"models/weapons/w_models/w_scattergun.mdl"
+	"anim_prefix"				"scattergun"
+	"bucket"					"0"
+	"bucket_position"			"0"
+
+	// clip_size must be positive — see note above.
+	"clip_size"					"9999"
+	"primary_ammo"				"None"
+	"secondary_ammo"			"None"
+	"weight"					"4"
+	"item_flags"				"0"
+	"WeaponType"				"primary"
+
+	"Damage"					"0"
+	"BulletsPerShot"			"0"
+	"Range"						"4096"
+	"Spread"					"0"
+	"PunchAngle"				"0"
+	"TimeFireDelay"				"0.5"
+	"TimeIdle"					"0.5"
+	"TimeIdleEmpy"				"0.5"
+	"TimeReloadStart"			"0"
+	"TimeReload"				"0"
+	"DrawCrosshair"				"1"
+	"AmmoPerShot"				"0"
+	"UseRapidFireCrits"			"0"
+	"ProjectileType"			"projectile_none"
+
+	"Secondary_Damage"			"0"
+	"Secondary_TimeFireDelay"	"0.5"
+
+	// Sounds: using Scattergun events as placeholder.
+	// single_shot plays on a successful portal placement (WeaponSound(SINGLE)).
+	// empty plays when the surface is invalid (WeaponSound(EMPTY)).
+	SoundData
+	{
+		"empty"					"Weapon_Shotgun.Empty"
+		"single_shot"			"Weapon_Shotgun.Single"
+		"reload"				"Weapon_Shotgun.Reload"
+	}
+
+	TextureData
+	{
+		"weapon"
+		{
+			"font"				"WeaponIcons"
+			"character"			"b"
+		}
+		"weapon_s"
+		{
+			"font"				"WeaponIconsSelected"
+			"character"			"b"
+		}
+		"weapon_small"
+		{
+			"font"				"WeaponIconsSmall"
+			"character"			"b"
+		}
+		"crosshair"
+		{
+			"font"				"Crosshairs"
+			"character"			"Q"
+		}
+	}
+}

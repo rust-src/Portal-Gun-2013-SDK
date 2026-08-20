@@ -1,0 +1,18 @@
+// Placeholder portal surface material.
+// Used by C_TFPortal::DrawModel() for the Phase 3 visible rectangle until
+// Phase 4 (render-to-texture "see through" view) replaces it.
+//
+// $vertexcolor + $vertexalpha let the CMeshBuilder vertex colors drive the
+// final tint, so one material serves both blue and orange portals.
+// $nocull renders both faces (visible from wall side and player side).
+// $basetexture points at vgui/white which is always present in a mounted TF2
+// install -- just a solid white 4x4 texture, tinted entirely by vertex color.
+//
+"UnlitGeneric"
+{
+	"$basetexture"		"vgui/white"
+	"$translucent"		"1"
+	"$nocull"			"1"
+	"$vertexcolor"		"1"
+	"$vertexalpha"		"1"
+}
